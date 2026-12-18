@@ -4,6 +4,7 @@ enum CasoDePrueba: String, CaseIterable, Identifiable {
     case serviciosPorVencer = "01 · Servicios que vencen pronto"
     case filaServicio = "02 · Fila de pago de servicios"
     case transferencias = "03 · Endpoint de transferencias"
+    case contactosFavoritos = "04 · Contactos favoritos"
 
     var id: Self { self }
 
@@ -13,6 +14,7 @@ enum CasoDePrueba: String, CaseIterable, Identifiable {
         case .serviciosPorVencer: Caso01.ServiciosView()
         case .filaServicio: Caso02.ServiciosView()
         case .transferencias: Caso03.TransferenciasView()
+        case .contactosFavoritos: Caso04.ContactosView()
         }
     }
 }

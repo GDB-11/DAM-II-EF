@@ -1,0 +1,1 @@
+enum Caso04 {}

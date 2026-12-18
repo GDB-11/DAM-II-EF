@@ -5,7 +5,7 @@ extension Caso03 {
     final class TransferenciasViewModel {
         var dni = ""
         var password = ""
-        var codigoAlumno = ""
+        var codigoAlumno = "I202413435"
         private(set) var token = ""
         private(set) var resultado = ""
         private(set) var cargando = false
