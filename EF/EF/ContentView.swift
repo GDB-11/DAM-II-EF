@@ -2,6 +2,7 @@ import SwiftUI
 
 enum CasoDePrueba: String, CaseIterable, Identifiable {
     case serviciosPorVencer = "01 · Servicios que vencen pronto"
+    case filaServicio = "02 · Fila de pago de servicios"
 
     var id: Self { self }
 
@@ -9,6 +10,7 @@ enum CasoDePrueba: String, CaseIterable, Identifiable {
     var vista: some View {
         switch self {
         case .serviciosPorVencer: Caso01.ServiciosView()
+        case .filaServicio: Caso02.ServiciosView()
         }
     }
 }
