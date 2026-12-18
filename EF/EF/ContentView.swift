@@ -1,21 +1,29 @@
-//
-//  ContentView.swift
-//  EF
-//
-//  Created by user303067 on 12/17/26.
-//
-
 import SwiftUI
+
+enum CasoDePrueba: String, CaseIterable, Identifiable {
+    case serviciosPorVencer = "01 · Servicios que vencen pronto"
+
+    var id: Self { self }
+
+    @ViewBuilder
+    var vista: some View {
+        switch self {
+        case .serviciosPorVencer: Caso01.ServiciosView()
+        }
+    }
+}
 
 struct ContentView: View {
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        NavigationStack {
+            List(CasoDePrueba.allCases) { caso in
+                NavigationLink(caso.rawValue, value: caso)
+            }
+            .navigationTitle("Casos")
+            .navigationDestination(for: CasoDePrueba.self) { caso in
+                caso.vista
+            }
         }
-        .padding()
     }
 }
 
